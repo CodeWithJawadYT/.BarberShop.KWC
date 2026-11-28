@@ -2584,7 +2584,7 @@
 
         <!-- CLOSURE NOTICE -->
         <div class="closure-notice reveal" role="alert" style="max-width:820px;margin:0 auto 30px;padding:16px 22px;border:1px solid var(--red);border-left:5px solid var(--red);background:linear-gradient(90deg,rgba(204,0,0,.14),rgba(204,0,0,.04));border-radius:10px;color:var(--text);font-weight:600;letter-spacing:.02em;display:flex;gap:12px;align-items:center;">
-          <span><strong style="color:var(--red2);">Note:</strong> We are closed every <strong>Monday and Tuesday</strong>.</span>
+          <span>Note- Always check us on Google for accurate Business hours</span>
         </div>
 
         <!-- STEPPER -->
@@ -3141,11 +3141,11 @@
                   </tr>
                   <tr>
                     <td>Monday</td>
-                    <td>Closed</td>
+                    <td>OPEN</td>
                   </tr>
                   <tr>
                     <td>Tuesday</td>
-                    <td>Closed</td>
+                    <td>OPEN</td>
                   </tr>
                   <tr>
                     <td>Wednesday</td>
@@ -3499,9 +3499,8 @@ function scrollToSection(sel) {
             isTue = date.getDay() === 2,
             
             isPast = date < today;
-          if (isPast || isMon || isTue) {
+          if (isPast) {
             el.classList.add("past");
-            if (isMon || isTue) el.title = "Closed on Mondays and Tuesdays";
             
           } else {
             el.classList.add("avail");
