@@ -955,120 +955,6 @@
         height: 30px;
       }
 
-      /* ── LOYALTY ── */
-      .loyalty-sec {
-        background: #000;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-      }
-      .loy-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 54px;
-        align-items: center;
-      }
-      .loy-card-wrap {
-        position: relative;
-        transform: rotate(-3deg);
-        transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      .loy-card-wrap::before {
-        content: "";
-        position: absolute;
-        inset: -20px;
-        background: var(--glow);
-        filter: blur(30px);
-        z-index: 0;
-        opacity: 0.5;
-        transition: opacity 0.4s;
-        border-radius: 8px;
-      }
-      .loy-img:hover .loy-card-wrap {
-        transform: rotate(0) scale(1.02);
-      }
-      .loy-img:hover .loy-card-wrap::before {
-        opacity: 0.9;
-      }
-      .loy-card-wrap img {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-      }
-      .loy-content h2 {
-        font-size: clamp(1.5rem, 4vw, 2.8rem);
-        font-weight: 900;
-        text-transform: uppercase;
-        margin-bottom: 16px;
-      }
-      .loy-content p {
-        color: var(--muted);
-        font-size: 1rem;
-        margin-bottom: 28px;
-      }
-      .tiers {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .tier {
-        background: var(--bg4);
-        border: 1px solid var(--border);
-        border-left: 3px solid var(--gold);
-        padding: 14px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        position: relative;
-        overflow: hidden;
-        transition:
-          transform 0.3s,
-          box-shadow 0.3s;
-      }
-      .tier:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(212, 160, 23, 0.15);
-      }
-      .tier-free {
-        border-left-color: var(--red);
-      }
-      .tier-free:hover {
-        box-shadow: 0 8px 24px var(--glow);
-      }
-      .tv {
-        font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-      }
-      .tr2 {
-        font-family: var(--head);
-        font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-        font-weight: 900;
-      }
-      .tier-bar {
-        margin-top: 6px;
-        height: 2px;
-        background: var(--border);
-        position: relative;
-      }
-      .tier-bar::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 0;
-        background: var(--gold);
-        transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s;
-      }
-      .tier-free .tier-bar::after {
-        background: var(--red);
-      }
-      .reveal.visible .tier-bar::after {
-        width: var(--pct);
-      }
-
       /* ── GALLERY ── */
       .gallery-sec {
         background: #080808;
@@ -2369,7 +2255,6 @@
           padding: 64px 0;
         }
         .svcs-grid,
-        .loy-grid,
         .contact-grid {
           grid-template-columns: 1fr;
           gap: 36px;
@@ -2910,55 +2795,6 @@
       </div>
     </section>
 
-    <!-- LOYALTY -->
-    <section class="section loyalty-sec">
-      <div class="container">
-        <div class="loy-grid">
-          <div class="loy-img reveal">
-            <div class="loy-card-wrap">
-              <img
-                src="loyalty.png"
-                alt="Loyalty Card"
-                onerror="this.parentElement.style.display = 'none'"
-              />
-            </div>
-          </div>
-          <div class="loy-content reveal">
-            <div class="sec-tag">For Our Regulars</div>
-            <h2>
-              Loyal Customers<br /><span class="accent">Get Rewarded.</span>
-            </h2>
-            <p>
-              We value your loyalty. Ask for a card on your next visit and
-              unlock discounts every time you return.
-            </p>
-            <div class="tiers">
-              <div class="tier reveal">
-                <span class="tv">3rd Visit</span
-                ><span class="tr2">20% OFF</span>
-                <div class="tier-bar" style="--pct: 20%"></div>
-              </div>
-              <div class="tier reveal">
-                <span class="tv">6th Visit</span
-                ><span class="tr2">50% OFF</span>
-                <div class="tier-bar" style="--pct: 50%"></div>
-              </div>
-              <div class="tier reveal">
-                <span class="tv">9th Visit</span
-                ><span class="tr2">75% OFF</span>
-                <div class="tier-bar" style="--pct: 75%"></div>
-              </div>
-              <div class="tier tier-free reveal">
-                <span class="tv">10th Visit</span
-                ><span class="tr2">FREE CUT</span>
-                <div class="tier-bar" style="--pct: 100%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- GALLERY -->
     <section class="section gallery-sec" id="gallery">
       <div class="container">
@@ -3251,7 +3087,7 @@
         });
       }
       addHov(
-        "a, button, .pi, .gi, .tier, .soc-btn, .sc, .day.avail, .ts, input, textarea",
+        "a, button, .pi, .gi, .soc-btn, .sc, .day.avail, .ts, input, textarea",
       );
 
       /* ── NAV SCROLL ── */
@@ -3772,7 +3608,7 @@ function scrollToSection(sel) {
 
       /* ── 3D TILT EFFECT ── */
       const tiltElements = document.querySelectorAll(
-        ".fcard, .gi, .svc-card, .price-list, .loy-card-wrap, .contact-card",
+        ".fcard, .gi, .svc-card, .price-list, .contact-card",
       );
       tiltElements.forEach((el) => {
         el.addEventListener("mousemove", (e) => {
